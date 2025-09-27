@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>LivraExpress — Livraison rapide</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* RESET */
+    * {margin:0; padding:0; box-sizing:border-box;}
+    body {font-family: 'Segoe UI', sans-serif; line-height:1.6; color:#333; background:#f9f9f9;}
+
+    /* NAVBAR */
+    .navbar {
+      position:fixed; top:0; left:0; width:100%;
+      background:#0d6efd; color:white; padding:15px 40px;
+      display:flex; justify-content:space-between; align-items:center;
+      box-shadow:0 2px 5px rgba(0,0,0,.1); z-index:1000;
+    }
+    .navbar .brand {font-weight:bold; font-size:1.3em; color:white; text-decoration:none;}
+    .navbar nav {display:flex; gap:15px;}
+    .navbar nav a {color:white; text-decoration:none; transition:.3s;}
+    .navbar nav a:hover {color:#ffdd57;}
+    .navbar .cta {background:#ffdd57; color:#0d6efd; padding:8px 15px; border-radius:8px; font-weight:bold;}
+
+    /* MENU BURGER */
+    .menu-toggle {
+      display:none; font-size:1.8em; cursor:pointer; background:none; border:none; color:white;
+    }
+    .mobile-nav {
+      display:none; flex-direction:column; background:#0d6efd; padding:15px;
+    }
+    .mobile-nav a {
+      color:white; padding:10px 0; text-decoration:none; border-bottom:1px solid rgba(255,255,255,0.2);
+    }
+    .mobile-nav a:last-child {border:none;}
+
+    /* HERO */
+    .hero {display:flex; flex-wrap:wrap; align-items:center; padding:120px 40px 60px; background:white;}
+    .hero-text {flex:1; min-width:280px; padding:20px;}
+    .hero-text h1 {font-size:2.5em; margin-bottom:15px; color:#0d6efd;}
+    .hero-text p {margin-bottom:20px;}
+    .hero-text .btn-primary {
+      background:#0d6efd; color:white; padding:12px 20px; border-radius:8px;
+      text-decoration:none; font-weight:bold; transition:.3s;
+    }
+    .hero-text .btn-primary:hover {background:#0b5ed7;}
+    .hero-img {flex:1; min-width:280px; text-align:center;}
+    .hero-img img {max-width:100%; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,.1);}
+
+    /* FEATURES */
+    .features {padding:60px 40px; text-align:center; background:#f4f8ff;}
+    .features h2 {font-size:2em; margin-bottom:30px; color:#0d6efd;}
+    .cards {display:flex; flex-wrap:wrap; justify-content:center; gap:20px;}
+    .card {
+      background:white; padding:25px; border-radius:12px;
+      flex:1; min-width:220px; max-width:300px;
+      box-shadow:0 2px 8px rgba(0,0,0,.1); transition:.3s;
+    }
+    .card:hover {transform:translateY(-5px);}
+    .card i {font-size:2em; color:#0d6efd; margin-bottom:10px;}
+
+    /* ORDER FORM */
+    .order {padding:60px 40px; text-align:center;}
+    .order h2 {font-size:2em; margin-bottom:20px; color:#0d6efd;}
+    form {max-width:400px; margin:auto; display:flex; flex-direction:column; gap:12px;}
+    input, select, button {
+      padding:12px; border:1px solid #ccc; border-radius:8px; font-size:1em;
+    }
+    button {
+      background:#0d6efd; color:white; border:none; cursor:pointer; font-weight:bold;
+    }
+    button:hover {background:#0b5ed7;}
+    #orderMsg {margin-top:10px; font-weight:bold; color:green;}
+
+    /* TRACKING */
+    .tracking {padding:60px 40px; background:#fff;}
+    .tracking h2 {text-align:center; color:#0d6efd; margin-bottom:20px;}
+    .progress-container {display:flex; justify-content:space-between; position:relative; margin:40px auto; max-width:500px;}
+    .progress-container::before {
+      content:""; position:absolute; top:50%; left:0; transform:translateY(-50%);
+      height:5px; width:100%; background:#ddd; z-index:-1;
+    }
+    .progress {position:absolute; top:50%; left:0; transform:translateY(-50%);
+      height:5px; background:#0d6efd; width:0%; transition:0.5s;}
+    .step {
+      background:#ddd; color:#333; border-radius:50%; height:40px; width:40px;
+      display:flex; align-items:center; justify-content:center; z-index:1;
+    }
+    .step.active {background:#0d6efd; color:white;}
+    .tracking-buttons {text-align:center; margin-top:20px;}
+    .tracking-buttons button {margin:5px; padding:10px 15px; border:none; border-radius:6px; background:#0d6efd; color:white; cursor:pointer;}
+    .tracking-buttons button:hover {background:#0b5ed7;}
+
+    /* REVIEWS */
+    .reviews {padding:60px 40px; background:#f4f4f4;}
+    .reviews h2 {text-align:center; font-size:2em; margin-bottom:30px; color:#0d6efd;}
+    .review {background:white; padding:20px; border-radius:10px; margin:10px auto; max-width:500px; box-shadow:0 2px 5px rgba(0,0,0,.1);}
+    .review span {display:block; margin-top:5px; font-style:italic; color:#666;}
+
+    /* FAQ */
+    .faq {padding:60px 40px;}
+    .faq h2 {text-align:center; margin-bottom:20px; color:#0d6efd;}
+    details {margin:10px 0; background:white; padding:15px; border-radius:8px; box-shadow:0 2px 5px rgba(0,0,0,.1);}
+    summary {cursor:pointer; font-weight:bold; color:#0d6efd;}
+
+    /* FOOTER */
+    footer {background:#0d6efd; color:white; text-align:center; padding:20px; margin-top:40px;}
+
+    /* RESPONSIVE */
+    @media(max-width:768px){
+      .navbar nav {display:none;}
+      .menu-toggle {display:block;}
+      .mobile-nav.show {display:flex;}
+      .hero {flex-direction:column;}
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <a href="#" class="brand"><i class="fa-solid fa-truck-fast"></i> LivraExpress</a>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#commander">Commander</a>
+      <a href="#tracking">Suivi</a>
+      <a href="#avis">Avis</a>
+      <a href="#faq">FAQ</a>
+      <a class="cta" href="#commander">Commander</a>
+    </nav>
+    <button class="menu-toggle" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></button>
+  </header>
+
+  <!-- MENU MOBILE -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#services" onclick="toggleMenu()">Services</a>
+    <a href="#commander" onclick="toggleMenu()">Commander</a>
+    <a href="#tracking" onclick="toggleMenu()">Suivi</a>
+    <a href="#avis" onclick="toggleMenu()">Avis</a>
+    <a href="#faq" onclick="toggleMenu()">FAQ</a>
+    <a href="#commander" class="cta" onclick="toggleMenu()">Commander</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Livraison express, simple & rapide</h1>
+      <p>Vos colis en sécurité, suivis en temps réel. Livraison en quelques heures.</p>
+      <a href="#commander" class="btn-primary">Passez commande</a>
+    </div>
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1598970434795-0c54fe7c0643" alt="Livreur en moto">
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="features">
+    <h2>Nos Services</h2>
+    <div class="cards">
+      <div class="card"><i class="fa-solid fa-bolt"></i><h3>Rapide</h3><p>Livraison express en 1h.</p></div>
+      <div class="card"><i class="fa-solid fa-box"></i><h3>Sécurisé</h3><p>Assurance & suivi colis.</p></div>
+      <div class="card"><i class="fa-solid fa-credit-card"></i><h3>Flexible</h3><p>Paiement en ligne ou à la livraison.</p></div>
+    </div>
+  </section>
+
+  <!-- COMMANDE -->
+  <section id="commander" class="order">
+    <h2>Commander une livraison</h2>
+    <form id="orderForm" onsubmit="return handleOrder(event)">
+      <input type="text" id="name" placeholder="Nom complet" required>
+      <input type="tel" id="phone" placeholder="Téléphone" required>
+      <input type="text" id="pickup" placeholder="Adresse de retrait" required>
+      <input type="text" id="delivery" placeholder="Adresse de livraison" required>
+      <select id="size" required>
+        <option value="">Taille du colis</option>
+        <option value="small">Petit</option>
+        <option value="medium">Moyen</option>
+        <option value="large">Grand</option>
+      </select>
+      <button type="submit">Valider</button>
+      <p id="orderMsg"></p>
+    </form>
+  </section>
+
+  <!-- SUIVI COLIS -->
+  <section id="tracking" class="tracking">
+    <h2>Suivi de votre colis</h2>
+    <div class="progress-container">
+      <div class="progress" id="progress"></div>
+      <div class="step active">1</div>
+      <div class="step">2</div>
+      <div class="step">3</div>
+    </div>
+    <div class="tracking-buttons">
+      <button onclick="prevStep()">⬅ Précédent</button>
+      <button onclick="nextStep()">Suivant ➡</button>
+    </div>
+  </section>
+
+  <!-- AVIS -->
+  <section id="avis" class="reviews">
+    <h2>Avis clients</h2>
+    <div class="review">
+      <p>⭐⭐⭐⭐⭐ “Super service, mon colis est arrivé en 30 minutes !”</p>
+      <span>- Amina</span>
+    </div>
+    <div class="review">
+      <p>⭐⭐⭐⭐ “Bon suivi et livreur sympa.”</p>
+      <span>- Marc</span>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="faq">
+    <h2>FAQ</h2>
+    <details>
+      <summary>Quels sont vos délais de livraison ?</summary>
+      <p>En ville : 1 à 3 heures. Hors ville : dans la journée.</p>
+    </details>
+    <details>
+      <summary>Puis-je suivre mon colis ?</summary>
+      <p>Oui, entrez le numéro de suivi dans la section "Suivi".</p>
+    </details>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© <span id="year"></span> LivraExpress | Tous droits réservés</p>
+  </footer>
+
+  <!-- SCRIPT -->
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function handleOrder(e){
+      e.preventDefault();
+      document.getElementById("orderMsg").textContent = "✅ Commande enregistrée avec succès !";
+      return false;
+    }
+
+    function toggleMenu(){
+      document.getElementById("mobileNav").classList.toggle("show");
+    }
+
+    // Tracking system
+    const progress = document.getElementById("progress");
+    const steps = document.querySelectorAll(".step");
+    let currentStep = 1;
+
+    function updateProgress(){
+      steps.forEach((step, i) => {
+        if(i < currentStep){ step.classList.add("active"); }
+        else { step.classList.remove("active"); }
+      });
+      progress.style.width = ((currentStep-1) / (steps.length-1)) * 100 + "%";
+    }
+
+    function nextStep(){
+      if(currentStep < steps.length){ currentStep++; updateProgress(); }
+    }
+    function prevStep(){
+      if(currentStep > 1){ currentStep--; updateProgress(); }
+    }
+  </script>
+</body>
+</html>
